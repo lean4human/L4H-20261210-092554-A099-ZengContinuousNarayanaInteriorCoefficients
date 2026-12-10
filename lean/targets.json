@@ -24,6 +24,30 @@
           "value": "该公式通过有限的指标与次数选择，以非负权重逐项计算各系数，将定理 4.1 的两个端点系数公式推进到所有内部次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The B and shifted A cases are theta=0 and theta=1. The statement allows r=0, order one, M=0, empty intervals, c=0, and all in-range and out-of-range natural degrees.",
+        "correspondence": {
+          "conclusion": "The target asserts the polynomial factorization, the lower degree bound and nonnegative weight of every occurrence, and a scalar sum for every raw and normalized coefficient. The normalized sum filters occurrences at degree q+c.",
+          "correspondence": "Equations (4.1)–(4.3) fix the factor, degree and bounded height sum. The recipe supplies the scalar evaluation of the output factors using two finite chains, ordered tridiagonal peeling and the reference and defect expansion related to (2.4) and (3.4).",
+          "definitions": "The finite Jacobi moments implement (3.3) and (3.5). The identities use the determinant of P at each row-plus-column index, division by the exact power X to binomial(k,2), and a finite list of real weights with natural degrees.",
+          "hypotheses": "Every real theta is nonnegative, every tail offset is natural, the order is positive and the row and column tuples are independent strictly increasing natural index lists of that order.",
+          "reviewer": "site-review-OzDIhjzJK7yHJI2zB6qN61yrt6QfUZb10QheG9U98r0",
+          "scope": "The registered open question is the ordinary interior coefficients for the continuous Narayana family. All associated tails and all natural coefficient indices are covered by this formalization. The exact degree N−2c is background from the paper.",
+          "source_statement": "Jiang Zeng asks for an explicit coefficientwise-positive formula for the interior coefficients of normalized arbitrary-order Hankel minors in §9, printed page 21 of arXiv:2610.19548v3. Theorem 4.1 identifies the normalization and explicitly includes the Gegenbauer sequence and its associated Jacobi tails."
+        },
+        "dependencies": "The target imports Mathlib and defines the scalar recipe locally. Paper §3 and Theorem 4.1 identify its mathematical inputs and normalization. Four pinned TrureTuring declarations are registered for the candidate proof.",
+        "domains": "The argument and all finite matrix labels use natural numbers, the polynomial ring is over the reals, and increasing order embeddings model independent row and column selections.",
+        "evidence": {
+          "audit_sha256": "3da8b1aa11c1d152f8021426e3e6f686de2d2d0d0e9458b8666abc38b46da4ec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d34b014bb2ad923f9ac1997f83b27b5e716f25d09416dafeac59ffc3b1ec79a5"
+        },
+        "nonvacuity": "The set of admissible tuples is nonempty for every positive order. For the tuples in paper Remark 4.2, k=2, N=4 and c=1, so q=1 is a genuine interior degree.",
+        "preparer": "site-publication-d665cd311d061cb7d026ec38f82206d3568a063a",
+        "reviewer": "site-review-OzDIhjzJK7yHJI2zB6qN61yrt6QfUZb10QheG9U98r0",
+        "source_sha256": "126551f9285e9177d4d851f67a2d35d9b40e78e8160e9bd8ce6435dc9f30e6d3",
+        "target_digest": "0f9b4e9c75f85adae865d7a3bb902cd622b4a964989d7c3dcbd03d59774ea563"
+      },
       "source": {
         "authors": [
           "Jiang Zeng"
@@ -34,7 +58,7 @@
         "revision": "d665cd311d061cb7d026ec38f82206d3568a063a",
         "sha256": "126551f9285e9177d4d851f67a2d35d9b40e78e8160e9bd8ce6435dc9f30e6d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f9b4e9c75f85adae865d7a3bb902cd622b4a964989d7c3dcbd03d59774ea563"
     }
   }
