@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092554-A099-ZengContinuousNarayanaInteriorCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give an explicit finite sum of nonnegative real terms for the interior coefficients of the normalized arbitrary-order Hankel minors of the continuous Narayana sequence and all of its associated Jacobi tails.\n\nFor the data below, put $P_n=(L_{\\lfloor n/2\\rfloor+1}^{\\,n})_{00}$, where $L_d$ is the finite Jacobi matrix defined in the assumptions. Set\n$$\nD_{I,J}(X)=\\det[P_{i_a+j_b}]_{0\\le a,b<k},\\qquad\nc=\\binom{k}{2},\\qquad\nN=\\sum_a i_a+\\sum_b j_b .\n$$\nObtain $F_{I,J}$ by omitting terms of $D_{I,J}$ of degree below $c$ and lowering the remaining degrees by $c$. Theorem 4.1 gives $D_{I,J}=X^c F_{I,J}$ and $\\deg F_{I,J}=N-2c$. The interior degrees are the integers $q$ with $0<q<N-2c$.\n\nThe Lean target specifies a determinant-free formula that also covers the endpoints. Its finite list $\\mathcal T$ consists of degree–weight pairs $(d,w)$ from the following choices. In multiplying lists, add degrees and multiply weights over all pairs of occurrences. Retain repeated contributions.\n\n1. Put $M=\\max(i_{k-1},j_{k-1})$. Choose a $k$-element height set $K$ in $\\{0,\\ldots,\\min(i_{k-1},j_{k-1})\\}$ with degree $\\sum_{h\\in K}h$ and weight $\\prod_{h\\in K}\\prod_{a=1}^h b_a$.\n2. Independently choose chains of $k$-element sets from $I$ to $K$ and from $J$ to $K$, with $M$ transitions and all indices in $\\{0,\\ldots,M\\}$. For transition $p=1,\\ldots,M$, the first $M-p$ coordinates form an identity block. Reject mismatched selections there and delete matched pairs. Translate the remaining indices down by $M-p$. If row $0$ is selected, require column $0$ and delete that pair. Translate each remaining row down by one.\n3. Peel the translated row and column sets in increasing order. If their minima differ by more than one, reject the choice. If they differ by one, remove both minima. An upper entry contributes $(0,1)$ and a lower entry at row $x$ contributes $(1,b_x)$. If the minima coincide, remove the maximal common consecutive initial run and use the interval list for that run. When both sets are empty, the contribution is the unit pair $(0,1)$.\n4. For an interval of length $n$ starting at $s$, include the reference pairs $(v,e(n,v))$ for $0\\le v\\le n$. Also allow the choice of a first defect edge $s+i+1$ with $0\\le i<n-1$. Multiply $(1,a_{i+1}-b_{s+i+1})$ by the length-$i$ reference list and the interval list starting at $s+i+2$ with length $n-i-2$. This gives the finite expansion by disjoint defect edges. The empty interval has the unit pair $(0,1)$.\n\nProve that each $(d,w)\\in\\mathcal T$ has $d\\ge c$ and $w\\ge0$, and that for all nonnegative integers $\\ell,q$,\n$$\n[X^\\ell]D_{I,J}=\\sum_{\\substack{(d,w)\\in\\mathcal T\\\\d=\\ell}} w,\\qquad\n[X^q]F_{I,J}=\\sum_{\\substack{(d,w)\\in\\mathcal T\\\\d=q+c}} w .\n$$",
+          "title": "Positive formulas for the interior coefficients of continuous Narayana Hankel minors",
+          "value": "The formula evaluates each coefficient from finite index and degree choices with nonnegative weights, refining Theorem 4.1's evaluation of the two extremes."
+        },
+        "zh": {
+          "statement": "为连续 Narayana 序列及其所有伴随 Jacobi 尾序列的任意阶归一化 Hankel 子式，给出用非负实数项表示内部系数的显式有限和。\n\n对下述数据，令 $P_n=(L_{\\lfloor n/2\\rfloor+1}^{\\,n})_{00}$，其中 $L_d$ 是假设中定义的有限 Jacobi 矩阵。设\n$$\nD_{I,J}(X)=\\det[P_{i_a+j_b}]_{0\\le a,b<k},\\qquad\nc=\\binom{k}{2},\\qquad\nN=\\sum_a i_a+\\sum_b j_b .\n$$\n从 $D_{I,J}$ 删去次数低于 $c$ 的项，再将余下各项的次数减去 $c$，得到 $F_{I,J}$。定理 4.1 给出 $D_{I,J}=X^c F_{I,J}$ 及 $\\deg F_{I,J}=N-2c$。内部次数为满足 $0<q<N-2c$ 的整数 $q$。\n\nLean 目标指定一个无行列式的公式，并同时覆盖两个端点。有限列表 $\\mathcal T$ 由以下选择生成的次数—权重对 $(d,w)$ 组成。两个列表相乘时，遍历各表中出现的所有项对，将次数相加、权重相乘，保留重复贡献。\n\n1. 令 $M=\\max(i_{k-1},j_{k-1})$。取 $\\{0,\\ldots,\\min(i_{k-1},j_{k-1})\\}$ 中的 $k$ 元高度集 $K$，赋予次数 $\\sum_{h\\in K}h$ 和权重 $\\prod_{h\\in K}\\prod_{a=1}^h b_a$。\n2. 独立选择从 $I$ 到 $K$ 及从 $J$ 到 $K$ 的两条 $k$ 元集链。每条链有 $M$ 次转移，所有指标均在 $\\{0,\\ldots,M\\}$ 中。第 $p=1,\\ldots,M$ 次转移中，前 $M-p$ 个坐标构成单位块。若该块的行列选择不一致，则舍去此项，否则删除选中的配对。将剩余指标都减去 $M-p$。若选了第 $0$ 行，则须选第 $0$ 列，并删除这一对。将剩余的每个行指标再减一。\n3. 按递增次序剥离所得行集和列集。若两个最小指标相差超过一，则舍去此项。若相差一，则移除两个最小指标。上对角元贡献 $(0,1)$，第 $x$ 行的下对角元贡献 $(1,b_x)$。若两个最小指标相同，则移除最长的共同连续起始段，并取该区间对应的列表。两集合均为空时，贡献为单位对 $(0,1)$。\n4. 起点为 $s$、长度为 $n$ 的区间包含参考对 $(v,e(n,v))$，其中 $0\\le v\\le n$。还可选择第一条差值边 $s+i+1$，其中 $0\\le i<n-1$。将 $(1,a_{i+1}-b_{s+i+1})$ 与长度为 $i$ 的参考列表以及起点为 $s+i+2$、长度为 $n-i-2$ 的区间列表相乘。这样得到按互不相邻的差值边展开的有限列表。空区间取单位对 $(0,1)$。\n\n证明每个 $(d,w)\\in\\mathcal T$ 满足 $d\\ge c$、$w\\ge0$，并且对所有非负整数 $\\ell,q$，\n$$\n[X^\\ell]D_{I,J}=\\sum_{\\substack{(d,w)\\in\\mathcal T\\\\d=\\ell}} w,\\qquad\n[X^q]F_{I,J}=\\sum_{\\substack{(d,w)\\in\\mathcal T\\\\d=q+c}} w .\n$$",
+          "title": "连续 Narayana Hankel 子式内部系数的非负求和公式",
+          "value": "该公式通过有限的指标与次数选择，以非负权重逐项计算各系数，将定理 4.1 的两个端点系数公式推进到所有内部次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiang Zeng"
+        ],
+        "locator": "§9, printed p. 21, paragraph beginning “The classical Gegenbauer approach”, sentence “A natural open problem is an explicit coefficientwise-positive formula for their interior coefficients.” 第 9 节，印刷第 21 页，以 “The classical Gegenbauer approach” 开头的段落，其中提问 “A natural open problem is an explicit coefficientwise-positive formula for their interior coefficients.”",
+        "path": "README.md",
+        "prior_credit": "Zeng's Theorem 4.1 establishes normalization, coefficientwise nonnegativity and the extreme coefficients. Li, Li, Yang and Zhang's Theorem 4.2 supplies a positive expression at the type B endpoint without a tail (θ=0, r=0). The pinned TrureTuring development proves the determinant-free scalar expansion and termwise nonnegativity for all θ≥0 and all associated tails. Zeng 的定理 4.1 给出归一化、系数非负性和端点系数。Li、Li、Yang、Zhang 的定理 4.2 给出未取尾的 B 型端点情形。固定的 TrureTuring 声明为全部非负参数和所有尾偏移给出无行列式的标量展开及逐项非负性。",
+        "revision": "d665cd311d061cb7d026ec38f82206d3568a063a",
+        "sha256": "126551f9285e9177d4d851f67a2d35d9b40e78e8160e9bd8ce6435dc9f30e6d3"
+      },
+      "state": "preparing",
+      "target_digest": "0f9b4e9c75f85adae865d7a3bb902cd622b4a964989d7c3dcbd03d59774ea563"
+    }
+  }
 }
